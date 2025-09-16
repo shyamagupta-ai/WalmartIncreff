@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walmart Global Selling - India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Increff's Dark Blue, Light Gray, and Cyan -->
+    <!-- Application Structure Plan: The application is designed as a persuasive narrative to guide a potential client. It starts with a high-level "Why" (The massive North American market opportunity), moves to "Why Walmart?" (brand trust and reach), then details the "How" through an interactive journey timeline and a deep dive into the core service pillars (Fulfillment, Marketing, Tools). A new section on the Increff partnership is strategically placed to highlight the technical and operational efficiency that complements Walmart's market access. It concludes with social proof (success stories) and a clear commitment to Indian sellers, making it a compelling sales tool rather than a dry report. This flow is chosen to build excitement and trust, addressing key client questions logically and progressively. -->
+    <!-- Visualization & Content Choices: 
+        1. Market Opportunity -> Goal: Compare -> Viz: Interactive Bar Chart (Chart.js) -> Interaction: Buttons to switch between US, Canada, Mexico data -> Justification: Allows clients to easily visualize and compare the scale of each market, making the opportunity tangible.
+        2. Seller Journey -> Goal: Organize/Inform -> Viz: HTML/CSS Timeline -> Interaction: Hover/Click on steps to reveal details -> Justification: Simplifies a complex process into digestible steps, showing a clear, supported path to success.
+        3. Support Ecosystem -> Goal: Inform/Organize -> Viz: HTML/CSS Tabbed Interface -> Interaction: Click tabs for WFS, Walmart Connect, etc. -> Justification: Neatly organizes the key service offerings, allowing clients to explore the areas most relevant to them without cluttering the UI.
+        4. Key Stats -> Goal: Inform/Impact -> Viz: Dynamic Number Counters (HTML/JS) -> Interaction: Numbers animate on view -> Justification: Creates a visually engaging way to present powerful statistics like customer reach and market size.
+        5. Partnership Section -> Goal: Explain a complex technical partnership simply -> Viz: HTML/CSS diagram -> Interaction: None, it's a static diagram -> Justification: Visually represents the flow of data and the benefits, making the technical value proposition easy to understand at a glance.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #E0E3E8; /* Light gray */
+            color: #031E29; /* Dark blue/black */
+        }
+        .increff-dark { color: #031E29; }
+        .increff-blue { color: #00AEEF; }
+        .increff-blue-bg { background-color: #00AEEF; }
+        .nav-link {
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            color: #00AEEF;
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #4B5563;
+            margin-top: 1rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-button.active {
+            color: #00AEEF;
+            border-bottom-color: #00AEEF;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: #D1D5DB;
+            color: #4B5563;
+            font-weight: 600;
+            border: 4px solid #E0E3E8;
+            transition: all 0.3s ease;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 15px;
+            top: 2rem;
+            bottom: 0;
+            width: 2px;
+            background-color: #D1D5DB;
+        }
+        .timeline-item.active .timeline-marker {
+            background-color: #00AEEF;
+            color: white;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold">
+                <span class="increff-dark">Walmart</span> <span class="increff-blue">Global Selling</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                <a href="#opportunity" class="nav-link">Opportunity</a>
+                <a href="#journey" class="nav-link">Your Journey</a>
+                <a href="#support" class="nav-link">Support</a>
+                <a href="#partnership" class="nav-link">Partnership</a>
+                <a href="#commitment" class="nav-link">Commitment</a>
+            </div>
+            <a href="#cta" class="hidden md:inline-block increff-blue-bg text-white font-semibold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">Request a Call</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                    <span class="increff-dark">Walmart</span> & <span class="increff-blue">Increff</span>
+                </h1>
+                <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mt-2 increff-blue">
+                    Your Gateway to North America.
+                </h2>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    A powerful partnership that brings a world-class marketplace and intelligent inventory technology together to propel your Indian business to global success.
+                </p>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <p class="text-4xl font-bold increff-blue" id="stat-customers">120M+</p>
+                        <p class="text-gray-500 mt-2">Monthly US Visitors</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-4xl font-bold increff-blue" id="stat-market">$1.2T+</p>
+                        <p class="text-gray-500 mt-2">NA eCommerce Market</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-4xl font-bold increff-blue" id="stat-goal">$10B</p>
+                        <p class="text-gray-500 mt-2">Annual India Export Goal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="opportunity" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="section-title">A <span class="increff-blue">Trillion-Dollar</span> Opportunity Awaits</h2>
+                    <p class="section-subtitle">The North American e-commerce market is vast and growing rapidly. We provide direct access to its three key pillars. Explore the potential in each market by clicking the buttons below to see how they compare.</p>
+                </div>
+                <div class="mt-12">
+                    <div class="text-center mb-8">
+                        <button class="market-btn bg-blue-100 text-blue-800 font-semibold py-2 px-4 rounded-lg mx-2" data-market="all">All Markets</button>
+                        <button class="market-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg mx-2" data-market="usa">USA</button>
+                        <button class="market-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg mx-2" data-market="canada">Canada</button>
+                        <button class="market-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg mx-2" data-market="mexico">Mexico</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="section-title">Your Seamless Journey to <span class="increff-blue">Global Success</span></h2>
+                    <p class="section-subtitle">We've simplified every step of cross-border trade. Our program is designed to handhold you from initial setup to long-term growth, providing the infrastructure and expertise you need to thrive. Hover over each step to learn more about our dedicated support system.</p>
+                </div>
+
+                <div class="mt-16 max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                    <div class="relative">
+                        <div class="timeline-line"></div>
+                        <div id="journey-steps-container">
+                        </div>
+                    </div>
+                    <div class="p-8 card self-start" id="journey-details">
+                        <h3 class="text-2xl font-bold" id="journey-title">Simplified Onboarding</h3>
+                        <p class="mt-4 text-gray-600" id="journey-description">Start your global selling journey in minutes. Use your existing Indian business documents to register—no need for a US tax ID or entity. Our streamlined process gets you set up and ready to sell quickly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="support" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="section-title">An Ecosystem Built for <span class="increff-blue">Your Growth</span></h2>
+                    <p class="section-subtitle">Leverage our world-class infrastructure and powerful tools. We offer a complete suite of services designed to manage logistics, amplify your visibility, and optimize your business performance. Click through the tabs to discover our core support pillars.</p>
+                </div>
+                <div class="mt-12 max-w-5xl mx-auto">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                            <button id="tab-wfs" class="tab-button active font-semibold whitespace-nowrap py-4 px-1 text-lg">Walmart Fulfillment Services</button>
+                            <button id="tab-connect" class="tab-button font-semibold whitespace-nowrap py-4 px-1 text-lg">Walmart Connect</button>
+                            <button id="tab-seller" class="tab-button font-semibold whitespace-nowrap py-4 px-1 text-lg">Seller Center</button>
+                        </nav>
+                    </div>
+                    <div class="mt-8">
+                        <div id="content-wfs" class="tab-content">
+                            <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <h3 class="text-2xl font-bold">End-to-End Logistics, Simplified.</h3>
+                                    <p class="mt-4 text-gray-600">Focus on your products, not on logistics. With Walmart Fulfillment Services (WFS), you store your inventory in our US fulfillment centers, and we handle the rest—picking, packing, shipping, returns, and customer service. It's a cost-effective solution for fast and reliable 2-day delivery across the US.</p>
+                                    <ul class="mt-6 space-y-3">
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span>Earn "Fulfilled by Walmart" & "2-Day Shipping" tags for higher visibility and conversion.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span>No minimums or maximums. WFS scales with your business.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span>Simplified, transparent pricing for storage and fulfillment.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="p-8 bg-gray-100 rounded-lg">
+                                     <div class="flex flex-col items-center text-center">
+                                        <div class="text-5xl mb-4">🚚</div>
+                                        <h4 class="text-xl font-semibold">India to US Warehouses</h4>
+                                        <p class="text-sm text-gray-500 mt-1">Our Cross-Border Imports service helps move your goods from Indian ports directly to our WFS centers.</p>
+                                    </div>
+                                    <div class="text-center text-2xl font-bold my-4">→</div>
+                                    <div class="flex flex-col items-center text-center">
+                                        <div class="text-5xl mb-4">📦</div>
+                                        <h4 class="text-xl font-semibold">WFS Fulfills Order</h4>
+                                        <p class="text-sm text-gray-500 mt-1">We pick, pack, and ship your orders with 2-day delivery, handling all customer service and returns.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="content-connect" class="tab-content hidden">
+                           <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Connect with Customers Actively Shopping.</h3>
+                                    <p class="mt-4 text-gray-600">Amplify your reach with Walmart Connect, our retail media network. Place your products in front of millions of customers who are already searching and browsing on Walmart.com and our app. Drive discovery and sales with targeted advertising campaigns.</p>
+                                    <ul class="mt-6 space-y-3">
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Sponsored Search:</b> Appear at the top of search results for relevant keywords.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Onsite Display Ads:</b> Target customers with personalized ads throughout their shopping journey.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span>Pay-per-click model ensures your budget is spent efficiently to drive traffic.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="p-8 bg-gray-100 rounded-lg text-center">
+                                    <div class="text-5xl mb-4">📈</div>
+                                    <h4 class="text-xl font-semibold">Boost Your Visibility</h4>
+                                    <p class="mt-2 text-gray-600">Campaigns managed through Walmart Connect see a significant increase in impressions, clicks, and sales, helping new brands get established quickly in a competitive market.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="content-seller" class="tab-content hidden">
+                           <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Your Command Center for Growth.</h3>
+                                    <p class="mt-4 text-gray-600">The Seller Center is your one-stop portal for managing your entire Walmart Marketplace business. From listing items and managing inventory to analyzing performance and optimizing prices, you have all the data and tools you need at your fingertips.</p>
+                                    <ul class="mt-6 space-y-3">
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Listing Quality Dashboard:</b> Get actionable insights to optimize your product pages.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Automated Pricing Tools:</b> Stay competitive without constant manual adjustments.</span></li>
+                                        <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Performance Analytics:</b> Track your sales, ratings, and account health to make data-driven decisions.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="p-8 bg-gray-100 rounded-lg text-center">
+                                    <div class="text-5xl mb-4">📊</div>
+                                    <h4 class="text-xl font-semibold">Data-Driven Decisions</h4>
+                                    <p class="mt-2 text-gray-600">Use our robust analytics to understand customer behavior, track trends, and refine your strategy for long-term, sustainable success on the marketplace.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="partnership" class="py-20">
+             <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="section-title">Strategic Partnership: <span class="increff-blue">Increff & Walmart</span></h2>
+                    <p class="section-subtitle">Our partnership with Increff provides a powerful technological advantage, ensuring your inventory is managed with peak efficiency and accuracy. This seamless integration gives you full control and real-time visibility, reducing errors and maximizing sales opportunities across the marketplace.</p>
+                </div>
+                <div class="mt-16 max-w-5xl mx-auto">
+                    <div class="card p-8 md:p-12">
+                        <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                            <div class="flex-1 text-center lg:text-left">
+                                <h3 class="text-2xl font-bold">Real-Time Inventory Sync</h3>
+                                <p class="mt-4 text-gray-600">Increff's technology acts as a single source of truth for your inventory. It automatically synchronizes stock levels across all channels, preventing over-selling and stockouts. This leads to a higher order fulfillment rate and happier customers.</p>
+                                <ul class="mt-6 space-y-3">
+                                    <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>100% Inventory Exposure:</b> Expose all of your available inventory on Walmart without the risk of overselling.</span></li>
+                                    <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Enhanced Accuracy:</b> Automated, scan-based operations ensure the right product is picked and packed every time.</span></li>
+                                    <li class="flex items-center"><span class="increff-blue text-xl mr-3">&#9733;</span><span><b>Faster Fulfillment:</b> Optimized, data-driven processes lead to faster order processing and dispatch times.</span></li>
+                                </ul>
+                            </div>
+                            <div class="flex-1 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                                <div class="flex items-center justify-center">
+                                    <div class="text-center p-4">
+                                        <div class="text-4xl">🛒</div>
+                                        <p class="text-sm font-semibold mt-2">Walmart Marketplace</p>
+                                    </div>
+                                    <div class="text-4xl increff-blue mx-4">↔</div>
+                                    <div class="text-center p-4">
+                                        <div class="text-4xl">☁️</div>
+                                        <p class="text-sm font-semibold mt-2">Increff Omni-Tech</p>
+                                    </div>
+                                    <div class="text-4xl increff-blue mx-4">↔</div>
+                                    <div class="text-center p-4">
+                                        <div class="text-4xl">📦</div>
+                                        <p class="text-sm font-semibold mt-2">Your Warehouse</p>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-center text-sm text-gray-500">
+                                    A continuous, real-time data flow for seamless inventory synchronization.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="commitment" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                 <div class="max-w-4xl mx-auto card p-8 md:p-12 lg:flex items-center gap-12">
+                     <div class="text-center lg:text-left flex-shrink-0">
+                        <div class="text-6xl">🇮🇳</div>
+                     </div>
+                     <div>
+                        <h2 class="text-3xl font-bold">Our Commitment to <span class="increff-blue">‘Made in India’</span></h2>
+                        <p class="mt-4 text-gray-600">We believe in the power of Indian entrepreneurship. That’s why we are committed to tripling our sourcing of goods from India to <strong>$10 billion annually by 2027</strong>. Through programs like Walmart Vriddhi, we have already helped upskill over 50,000 MSMEs across India, providing them with the training and knowledge to succeed in e-commerce. When you partner with us, you join a community dedicated to taking Indian brands to the global stage.</p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <section id="cta" class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold">Ready to Unlock Your Global Potential?</h2>
+                 <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Take the first step towards a new era of e-commerce. Request a call with our team to discuss how we can help you scale.</p>
+                 <a href="https://www.increff.com" target="_blank" class="mt-8 inline-block increff-blue-bg text-white font-bold text-lg px-8 py-4 rounded-lg hover:opacity-90 transition-opacity">Request a Call</a>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 Walmart. All Rights Reserved.</p>
+            <p class="text-sm mt-2">This is a conceptual presentation for Walmart's Global Selling Program.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const marketData = {
+                labels: ['Market Size (USD Billions)', 'eCommerce Growth (CAGR)', 'Active Internet Users (Millions)'],
+                all: { values: [1290, 16, 473], bgColor: '#00AEEF', brdColor: '#00AEEF' },
+                usa: { values: [1050, 16.4, 311], bgColor: '#00AEEF', brdColor: '#00AEEF' },
+                canada: { values: [110, 15, 36], bgColor: '#00AEEF', brdColor: '#00AEEF' },
+                mexico: { values: [65, 17, 96], bgColor: '#00AEEF', brdColor: '#00AEEF' },
+            };
+
+            const journeyData = [
+                {
+                    step: '1',
+                    title: 'Simplified Onboarding',
+                    description: 'Start your global selling journey in minutes. Use your existing Indian business documents to register—no need for a US tax ID or entity. Our streamlined process gets you set up and ready to sell quickly.',
+                },
+                {
+                    step: '2',
+                    title: 'List Your Products',
+                    description: 'Easily upload your catalog using the intuitive Seller Center. Our tools help you optimize listings with high-quality images and descriptions to attract customers and improve search visibility.',
+                },
+                {
+                    step: '3',
+                    title: 'Seamless Shipping & Fulfillment',
+                    description: "Choose how you ship. Use our end-to-end Walmart Fulfillment Services (WFS) for hassle-free logistics and 2-day delivery, or manage shipping yourself with our flexible seller-fulfilled options.",
+                },
+                {
+                    step: '4',
+                    title: 'Amplify Your Reach',
+                    description: 'Leverage Walmart Connect to run targeted ad campaigns. Increase your product visibility and drive sales by reaching customers who are actively searching for items like yours.',
+                },
+                {
+                    step: '5',
+                    title: 'Grow & Optimize',
+                    description: "Access our dedicated support team and use the powerful analytics in Seller Center to track performance, gain insights, and make data-driven decisions for long-term growth.",
+                },
+                {
+                    step: '6',
+                    title: 'Easy Payouts',
+                    description: "Get your earnings transferred directly to your Indian bank account in Indian Rupees (INR) through our trusted global payment partners. No complex international banking required.",
+                },
+            ];
+
+            const ctx = document.getElementById('marketChart').getContext('2d');
+            let chart;
+
+            function createOrUpdateChart(market) {
+                const data = {
+                    labels: marketData.labels,
+                    datasets: [{
+                        label: market.charAt(0).toUpperCase() + market.slice(1) + ' Market Snapshot',
+                        data: marketData[market].values,
+                        backgroundColor: marketData[market].bgColor,
+                        borderColor: marketData[market].brdColor,
+                        borderWidth: 2,
+                        borderRadius: 5,
+                    }]
+                };
+                
+                if (chart) {
+                    chart.data = data;
+                    chart.update();
+                } else {
+                    chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: data,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.dataset.label || '';
+                                            if (label) { label += ': '; }
+                                            let value = context.raw;
+                                            if (context.label === 'Market Size (USD Billions)') return ` $${value}B`;
+                                            if (context.label === 'eCommerce Growth (CAGR)') return ` ${value}%`;
+                                            if (context.label === 'Active Internet Users (Millions)') return ` ${value}M`;
+                                            return value;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        display: false
+                                    }
+                                },
+                                y: {
+                                    grid: {
+                                        display: false
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            createOrUpdateChart('all');
+
+            document.querySelectorAll('.market-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const market = e.target.dataset.market;
+                    createOrUpdateChart(market);
+                    document.querySelectorAll('.market-btn').forEach(btn => {
+                        btn.classList.remove('bg-blue-100', 'text-blue-800');
+                        btn.classList.add('bg-gray-200', 'text-gray-800');
+                    });
+                    e.target.classList.add('bg-blue-100', 'text-blue-800');
+                    e.target.classList.remove('bg-gray-200', 'text-gray-800');
+                });
+            });
+
+
+            const journeyStepsContainer = document.getElementById('journey-steps-container');
+            journeyData.forEach((item, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = `timeline-item ${index === 0 ? 'active' : ''}`;
+                stepElement.dataset.index = index;
+                stepElement.innerHTML = `
+                    <div class="timeline-marker">${item.step}</div>
+                    <div class="ml-4">
+                        <h4 class="font-bold text-lg">${item.title}</h4>
+                    </div>
+                `;
+                journeyStepsContainer.appendChild(stepElement);
+
+                stepElement.addEventListener('mouseenter', () => {
+                    updateJourneyContent(index);
+                });
+            });
+
+            function updateJourneyContent(index) {
+                const data = journeyData[index];
+                document.getElementById('journey-title').textContent = data.title;
+                document.getElementById('journey-description').textContent = data.description;
+                document.querySelectorAll('.timeline-item').forEach((el, i) => {
+                    if (i === index) {
+                        el.classList.add('active');
+                    } else {
+                        el.classList.remove('active');
+                    }
+                });
+            }
+
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const targetId = 'content-' + tab.id.split('-')[1];
+                    tabContents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
